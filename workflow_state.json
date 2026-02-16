@@ -1,0 +1,63 @@
+{
+  "project_name": "CourseVoice",
+  "description": "AI Voice Feedback Agent system with adaptive voice-based course feedback interviews and feedback analysis",
+  "pattern": "multiple_independent_agents",
+  "agents": [
+    {
+      "agent_id": "69930c1dcb2b470c78df0018",
+      "name": "Feedback Interviewer Agent",
+      "type": "voice",
+      "agent_role": "Adaptive Voice Feedback Interviewer",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.5,
+      "top_p": 0.95,
+      "voice_config": {
+        "initiator": "human",
+        "message": "",
+        "language": "English",
+        "voice": "sage"
+      },
+      "image_output_config": null,
+      "file_output": false,
+      "tool_configs": [],
+      "managed_agents": [],
+      "trigger": "Start Feedback Call on Student Feedback Screen",
+      "response_schema_file": "response_schemas/feedback_interviewer_agent_response.json"
+    },
+    {
+      "agent_id": "69930bfe3f10687c1b7335fa",
+      "name": "Feedback Analyzer Agent",
+      "type": "text",
+      "agent_role": "Course Feedback Data Analyst",
+      "provider": "Anthropic",
+      "model": "claude-sonnet-4-5",
+      "temperature": 0.3,
+      "top_p": 1,
+      "voice_config": null,
+      "image_output_config": null,
+      "file_output": false,
+      "tool_configs": [],
+      "managed_agents": [],
+      "trigger": "Generate Summary on Admin Dashboard",
+      "response_schema_file": "response_schemas/feedback_analyzer_agent_response.json"
+    }
+  ],
+  "workflow": {
+    "nodes": [
+      {"id": "input_node", "type": "Input", "label": "Student / Admin Input", "nodeCategory": "input"},
+      {"id": "feedback_interviewer_agent", "type": "Agent", "label": "Feedback Interviewer Agent (Voice)", "nodeCategory": "agent"},
+      {"id": "feedback_analyzer_agent", "type": "Agent", "label": "Feedback Analyzer Agent", "nodeCategory": "agent"},
+      {"id": "output_node", "type": "Output", "label": "Output", "nodeCategory": "end"}
+    ],
+    "edges": [
+      {"source": "input_node", "target": "feedback_interviewer_agent"},
+      {"source": "feedback_interviewer_agent", "target": "feedback_analyzer_agent"},
+      {"source": "feedback_analyzer_agent", "target": "output_node"}
+    ]
+  },
+  "rag_ids": [],
+  "schedule_ids": [],
+  "schedules": [],
+  "created_at": "2026-02-16"
+}

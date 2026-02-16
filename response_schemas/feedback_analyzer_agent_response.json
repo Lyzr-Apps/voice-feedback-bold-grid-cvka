@@ -1,0 +1,130 @@
+{
+  "agent_name": "Feedback Analyzer Agent",
+  "agent_id": "69930bfe3f10687c1b7335fa",
+  "description": "Reads stored feedback sessions from database, analyzes trends, sentiment, and patterns across responses, and generates actionable summary reports for administrators.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "result": {
+      "summary": "string",
+      "total_sessions": "number",
+      "average_rating": "number",
+      "completion_rate": "number",
+      "sentiment_breakdown": {
+        "positive": "number",
+        "neutral": "number",
+        "negative": "number"
+      },
+      "key_themes": [
+        {
+          "name": "string",
+          "count": "number",
+          "sentiment": "string",
+          "description": "string"
+        }
+      ],
+      "trends": [
+        {
+          "metric": "string",
+          "direction": "string",
+          "details": "string"
+        }
+      ],
+      "recommendations": [
+        "string"
+      ],
+      "top_issues": [
+        {
+          "issue": "string",
+          "severity": "string",
+          "affected_count": "number"
+        }
+      ],
+      "highlights": [
+        {
+          "highlight": "string",
+          "supporting_data": "string"
+        }
+      ],
+      "rating_distribution": {
+        "1": "number",
+        "2": "number",
+        "3": "number",
+        "4": "number",
+        "5": "number",
+        "6": "number",
+        "7": "number",
+        "8": "number",
+        "9": "number",
+        "10": "number"
+      },
+      "filters_applied": {
+        "date_range": "string",
+        "course": "string",
+        "rating_range": "string"
+      }
+    }
+  },
+  "example_response": {
+    "result": {
+      "summary": "Executive summary of findings",
+      "total_sessions": 0,
+      "average_rating": 0,
+      "completion_rate": 0,
+      "sentiment_breakdown": {
+        "positive": 0,
+        "neutral": 0,
+        "negative": 0
+      },
+      "key_themes": [
+        {
+          "name": "Theme name",
+          "count": 0,
+          "sentiment": "Overall sentiment for this theme",
+          "description": "Brief description of this theme"
+        }
+      ],
+      "trends": [
+        {
+          "metric": "Metric being tracked",
+          "direction": "Direction of trend: improving, declining, or stable",
+          "details": "Explanation of the trend"
+        }
+      ],
+      "recommendations": [
+        "sample string"
+      ],
+      "top_issues": [
+        {
+          "issue": "Issue description",
+          "severity": "Severity level: high, medium, or low",
+          "affected_count": 0
+        }
+      ],
+      "highlights": [
+        {
+          "highlight": "Positive finding",
+          "supporting_data": "Data backing this highlight"
+        }
+      ],
+      "rating_distribution": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 0,
+        "8": 0,
+        "9": 0,
+        "10": 0
+      },
+      "filters_applied": {
+        "date_range": "sample string",
+        "course": "sample string",
+        "rating_range": "sample string"
+      }
+    }
+  }
+}

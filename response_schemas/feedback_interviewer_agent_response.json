@@ -1,0 +1,8 @@
+{
+  "agent_name": "Feedback Interviewer Agent",
+  "agent_id": "69930c1dcb2b470c78df0018",
+  "description": "Conducts adaptive voice-based course feedback interviews. Asks 5-10 logic-based questions, dynamically adjusting follow-ups based on student responses (e.g., low rating triggers deeper probing). Captures structured answers and stores transcript plus responses to database via custom API.",
+  "agent_type": "voice",
+  "accessor": "websocket",
+  "auto_generated": true
+}
